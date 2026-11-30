@@ -8,32 +8,40 @@
   <meta name="theme-color" content="#0E1720">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.clarity.ms">
-  <!-- Google Tag Manager -->
-  <!--<script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-P56DBJTP');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Microsoft Clarity (adiado até a primeira interação) -->
-  <!--<script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
     (function () {
-      var done = 0; function load() {
-        if (done) return; done = 1;
-        (function (c, l, a, r, i, t, y) {
-          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "wnwdybqj6p");
+      // so rastreia no site publicado. Em arquivo local ou localhost nao dispara,
+      // para que os testes da equipe nao entrem nos relatorios.
+      var producao = /(^|\.)jukcattani\.com\.br$/.test(location.hostname);
+      if (!producao) return;
+
+      var carregado = false;
+      var gatilhos = ['scroll', 'mousemove', 'touchstart', 'pointerdown', 'keydown'];
+
+      function carregar() {
+        if (carregado) return;
+        carregado = true;
+        gatilhos.forEach(function (ev) { window.removeEventListener(ev, carregar); });
+
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-P56DBJTP');
       }
-      ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'].forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
-      setTimeout(load, 5000);
+
+      gatilhos.forEach(function (ev) { window.addEventListener(ev, carregar, { passive: true }); });
+      setTimeout(carregar, 3000);
+
+      // Clarity carrega de imediato: sao 29 KB e e a ferramenta que mede a pagina.
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "wnwdybqj6p");
     })();
   </script>
-  <!-- End Microsoft Clarity -->
   <title>Termos personalizados para harmonização | Juk Cattani</title>
   <meta name="description" content="Termos de consentimento e contratos personalizados para clínicas de harmonização, escritos e assinados pela Juk Cattani. Treinamento incluso. Retorno em 24h.">
   <meta property="og:type" content="website">
@@ -206,8 +214,15 @@
     .h3:hover {
       color: #F7F4EF !important
     }
+    @media (max-width: 600px) {
+      .inc-item { flex: 1 1 100% !important; flex-direction: row !important; align-items: center !important; text-align: left !important; gap: 20px !important }
+      .inc-item > div { flex: 0 0 auto }
+      .inc-item > div > div { width: 60px !important; height: 60px !important }
+      .inc-item svg { width: 28px; height: 28px }
+      .inc-item > div > span { min-width: 24px !important; height: 24px !important; font-size: 10px !important }
+      .inc-item h3 { max-width: none !important; font-size: 16px !important }
+    }
   </style>
-
   <script src="js/main.js" defer></script>
 </head>
 
@@ -221,18 +236,18 @@
         <img src="img/hero-guilherme-palco.webp" srcset="img/hero-guilherme-palco-800.webp 800w, img/hero-guilherme-palco-1280.webp 1280w, img/hero-guilherme-palco.webp 1600w" sizes="100vw" width="1600" height="900" alt="Guilherme Juk Cattani palestrando para uma plateia de profissionais da harmonização" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block">
         <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,23,32,0.72) 0%,rgba(14,23,32,0.86) 100%)"></div>
         <div style="position:relative;max-width:960px;padding:clamp(72px,10vw,120px) 24px clamp(48px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">
-          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EFD3B5">Termos de Documentos · Termos personalizados para harmonização</span>
-          <h1 style="margin:0;font-size:clamp(34px,5.4vw,66px);line-height:1.04;font-weight:900;letter-spacing:-0.02em;text-wrap:pretty;max-width:24ch">Você não é uma harmonizadora amadora, seus termos também não podem ser!</h1>
-          <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#D7DEE3;max-width:52ch;text-wrap:pretty">Seus termos precisam estar à altura de quem você é.</p>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EFD3B5">Termos sob medida para negócios valiosos e respeitados</span>
+          <h1 style="margin:0;font-size:clamp(34px,5.4vw,66px);line-height:1.04;font-weight:900;letter-spacing:-0.02em;text-wrap:pretty;max-width:24ch">Sua clínica de harmonização cresceu. Agora seus termos precisam proteger o que você construiu.</h1>
+          <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#D7DEE3;max-width:52ch;text-wrap:pretty">Termos escritos sob medida a partir dos seus procedimentos, da sua equipe e dos seus cursos, por advogados que vivem a harmonização todos os dias.</p>
           <div style="width:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center">
-            <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero ter esses termos</a>
+            <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
           </div>
         </div>
       </div>
 
       <div style="border-top:1px solid rgba(247,244,239,0.1)">
         <div style="max-width:1240px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between">
-          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8896A2">Guilherme Juk Cattani · O primeiro advogado da harmonização do Brasil</span>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8896A2">Fundado por Guilherme Juk Cattani · O primeiro advogado da harmonização do Brasil</span>
           <span style="font-size:13px;color:#C3CDD4">Treinamento incluso · A Juk Cattani assina cada documento entregue</span>
         </div>
       </div>
@@ -267,10 +282,69 @@
       </div>
     </section>
 
+    <section data-screen-label="Para quem é" style="background:#F7F4EF;padding:clamp(56px,7vw,104px) 24px">
+      <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,3.5vw,44px)">
+        <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:700;letter-spacing:-0.015em;max-width:22ch;text-wrap:pretty">Esses termos não foram feitos para todo mundo.</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(16px,2vw,24px);align-items:stretch">
+          <div style="background:#EFEAE2;border:1px solid #DED7CC;border-radius:4px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:22px">
+            <h3 style="margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.2;font-weight:700;color:#5B6670;text-wrap:pretty">Eles não são para você se:</h3>
+            <ul style="margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid #A89F92;color:#8A8277;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#5B6670;text-wrap:pretty">Procura um modelo pronto para baixar e preencher hoje</p>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid #A89F92;color:#8A8277;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#5B6670;text-wrap:pretty">Vai escolher pelo menor preço, mesmo colocando em risco a reputação da sua clínica</p>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid #A89F92;color:#8A8277;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#5B6670;text-wrap:pretty">Ainda está na graduação ou na especialização</p>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid #A89F92;color:#8A8277;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#5B6670;text-wrap:pretty">Ainda não tem uma operação estabelecida, com agenda e pacientes recorrentes</p>
+              </li>
+            </ul>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #A86232;border-radius:4px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:22px;box-shadow:0 12px 32px rgba(14,23,32,0.08)">
+            <h3 style="margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.2;font-weight:900;color:#0E1720;text-wrap:pretty">Os termos Juk Cattani são para você se:</h3>
+            <ul style="margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:#A86232;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#0E1720;text-wrap:pretty">Tem clínica em operação</p>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:#A86232;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#0E1720;text-wrap:pretty">Trabalha com equipe, sócios ou profissionais parceiras</p>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:#A86232;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#0E1720;text-wrap:pretty">Ministra cursos ou mentorias de harmonização</p>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:12px;list-style:none">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:#A86232;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span>
+                <p style="margin:0;font-size:16px;line-height:1.5;color:#0E1720;text-wrap:pretty">Entende que reputação e patrimônio se protegem antes do problema</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #DED7CC;padding-top:clamp(36px,4.5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:center;max-width:960px;width:100%;margin:0 auto">
+          <div style="min-width:0;display:flex;flex-direction:column;gap:16px">
+            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A5228">Dupla assinatura</span>
+            <p style="margin:0;font-size:clamp(20px,2.3vw,28px);line-height:1.3;font-weight:500;color:#0E1720;border-left:3px solid #A86232;padding-left:20px;text-wrap:pretty">Seu paciente vê, no mesmo documento, a marca da sua clínica e a assinatura de um escritório especializado em harmonização.</p>
+          </div>
+          <img src="img/mockup-dupla-assinatura-840.webp" srcset="img/mockup-dupla-assinatura-420.webp 420w, img/mockup-dupla-assinatura-840.webp 840w" sizes="(max-width: 767px) 70vw, 320px" width="840" height="1415" alt="Celular mostrando um termo com o logo da clínica e o da Juk Cattani lado a lado, com o selo Dupla Assinatura" loading="lazy" style="width:min(320px,70vw);height:auto;display:block;justify-self:center;filter:drop-shadow(0 18px 36px rgba(14,23,32,0.22))">
+        </div>
+      </div>
+    </section>
+
     <section data-screen-label="Custo de não ter" style="background:#0E1720;color:#F7F4EF;padding:clamp(56px,7vw,104px) 24px;border-top:4px solid #A86232">
       <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,4vw,52px)">
-        <div style="display:flex;flex-direction:column;gap:16px;max-width:44ch">
-          <h2 style="margin: 0; font-size: clamp(28px,3.6vw,46px); line-height: 1.08; font-weight: 900; letter-spacing: -0.015em; text-wrap: pretty; width: 429px; height: 190px">Antes de falar em termos, entenda quanto custa não tê-los.</h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 style="margin: 0; font-size: clamp(28px,3.6vw,46px); line-height: 1.08; font-weight: 900; letter-spacing: -0.015em; text-wrap: pretty; max-width: 20ch">Antes de falar em termos, entenda quanto custa não tê-los.</h2>
           <p style="margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.45;font-weight:500;color:#F7F4EF;max-width:36ch;text-wrap:pretty">Sua tranquilidade não é gasto, é investimento.</p>
         </div>
 
@@ -284,14 +358,14 @@
 
         <p style="margin:0;font-size:clamp(19px,2.1vw,26px);line-height:1.35;font-weight:500;color:#F7F4EF;max-width:46ch;border-left:3px solid #A86232;padding-left:20px;text-wrap:pretty">As clínicas mais valiosas e respeitadas da harmonização se preocupam com os seus termos, assim como se preocupam com os seus procedimentos.</p>
 
-        <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero ter esses termos</a>
+        <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:flex-start;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
       </div>
     </section>
 
     <section data-screen-label="Personalização" style="background:#F7F4EF;padding:clamp(56px,7vw,104px) 24px 0">
       <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,56px);align-items:center">
-        <div style="min-width:0;position:relative;aspect-ratio:5/4;border-radius:4px;overflow:hidden;background:#E7E1D8;max-width:420px;width:100%;justify-self:center">
-          <img src="img/pasta-juk-900.webp" srcset="img/pasta-juk-480.webp 480w, img/pasta-juk-900.webp 900w" sizes="(max-width: 767px) 92vw, 420px" width="900" height="720" alt="Advogada da Juk Cattani lendo um termo personalizado na pasta do escritório" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+        <div style="min-width:0;position:relative;aspect-ratio:9/8;border-radius:4px;overflow:hidden;background:#E7E1D8;max-width:420px;width:100%;justify-self:center">
+          <img src="img/pasta-juk-v2-900.webp" srcset="img/pasta-juk-v2-480.webp 480w, img/pasta-juk-v2-900.webp 900w" sizes="(max-width: 767px) 92vw, 420px" width="900" height="800" alt="Advogada da Juk Cattani lendo um termo personalizado na pasta do escritório" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <div style="min-width:0;display:flex;flex-direction:column;gap:22px">
           <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:700;letter-spacing:-0.015em;text-wrap:pretty">Procedimentos de alto padrão são personalizados. Documentos também.</h2>
@@ -309,7 +383,7 @@
         <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:700;letter-spacing:-0.015em;max-width:24ch;text-wrap:pretty">O que está incluso no Pacote de Termos Personalizados Juk Cattani</h2>
 
         <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:clamp(28px,3vw,40px) clamp(16px,2vw,28px)">
-          <div style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+          <div class="inc-item" style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
             <div style="position:relative">
               <div style="width:88px;height:88px;border-radius:50%;border:1px dashed #C4BAAC;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#A86232" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -322,7 +396,7 @@
             </div>
             <h3 style="margin:0;font-size:15px;line-height:1.35;font-weight:700;max-width:20ch;text-wrap:pretty">Um time de +60 pessoas trabalhando pela sua proteção</h3>
           </div>
-          <div style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+          <div class="inc-item" style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
             <div style="position:relative">
               <div style="width:88px;height:88px;border-radius:50%;border:1px dashed #C4BAAC;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#A86232" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -334,7 +408,7 @@
             </div>
             <h3 style="margin:0;font-size:15px;line-height:1.35;font-weight:700;max-width:20ch;text-wrap:pretty">Atualização contínua com a regulação dos conselhos</h3>
           </div>
-          <div style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+          <div class="inc-item" style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
             <div style="position:relative">
               <div style="width:88px;height:88px;border-radius:50%;border:1px dashed #C4BAAC;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#A86232" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -346,7 +420,7 @@
             </div>
             <h3 style="margin:0;font-size:15px;line-height:1.35;font-weight:700;max-width:20ch;text-wrap:pretty">Feito por advogado de verdade. Não por algoritmo.</h3>
           </div>
-          <div style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+          <div class="inc-item" style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
             <div style="position:relative">
               <div style="width:88px;height:88px;border-radius:50%;border:1px dashed #C4BAAC;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#A86232" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -359,7 +433,7 @@
             </div>
             <h3 style="margin:0;font-size:15px;line-height:1.35;font-weight:700;max-width:20ch;text-wrap:pretty">Personalizado para a sua clínica e para o seu curso</h3>
           </div>
-          <div style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+          <div class="inc-item" style="flex:0 1 200px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
             <div style="position:relative">
               <div style="width:88px;height:88px;border-radius:50%;border:1px dashed #A86232;background:#A86232;display:flex;align-items:center;justify-content:center">
                 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -377,14 +451,14 @@
 
         <p style="margin:0 auto;max-width:60ch;text-align:center;font-size:clamp(23px,2.8vw,34px);line-height:1.18;font-weight:700;letter-spacing:-0.02em;color:#0E1720;text-wrap:balance">Processo por brecha de contrato está cada vez mais comum na estética. A pergunta é se os seus documentos te protegem.</p>
 
-        <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;align-self:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero ter esses termos</a>
+        <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
       </div>
     </section>
 
     <section id="comparativo" data-screen-label="Comparativo" style="background:#16232E;color:#F7F4EF;padding:clamp(56px,7vw,104px) 24px">
       <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,3.5vw,44px)">
-        <div style="display:flex;flex-direction:column;gap:16px;max-width:46ch">
-          <h2 style="margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.08;font-weight:700;letter-spacing:-0.015em;text-wrap:pretty">A diferença grita quando o documento é contestado na justiça.</h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2 style="margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.08;font-weight:700;letter-spacing:-0.015em;text-wrap:pretty;max-width:20ch">A diferença grita quando o documento é contestado na justiça.</h2>
           <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#C3CDD4;max-width:52ch;text-wrap:pretty">Existem muitas opções de documentos para estética no mercado. Veja o que realmente diferencia cada uma.</p>
         </div>
 
@@ -465,19 +539,16 @@
       <div style="max-width:1240px;margin:0 auto clamp(40px,5vw,72px)">
         <div style="border-top:1px solid #DED7CC"></div>
       </div>
-      <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,56px);align-items:start">
-        <div style="min-width:0;position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#16232E">
-          <img src="img/guilherme-fundador.webp" srcset="img/guilherme-fundador-640.webp 640w, img/guilherme-fundador.webp 960w" sizes="(max-width: 767px) 92vw, 550px" width="960" height="1200" alt="Guilherme Juk Cattani, advogado fundador da Juk Cattani Sociedade de Advogados" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(28px,4vw,56px);align-items:center">
+        <div style="flex:0 1 380px;min-width:0;position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#16232E">
+          <img src="img/guilherme-fundador.webp" srcset="img/guilherme-fundador-640.webp 640w, img/guilherme-fundador.webp 960w" sizes="(max-width: 767px) 92vw, 380px" width="960" height="1200" alt="Guilherme Juk Cattani, advogado fundador da Juk Cattani Sociedade de Advogados" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
-        <div style="min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
           <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A5228">Fundador</span>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <h2 style="margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.1;font-weight:700;letter-spacing:-0.015em">Guilherme Juk Cattani</h2>
-            <span style="font-size:14px;color:#8A5228;font-weight:500">OAB/SC 5.368</span>
-          </div>
-          <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#4A555E;max-width:56ch;text-wrap:pretty">Poucos profissionais entendem tão profundamente os bastidores jurídicos, comerciais e regulatórios da harmonização quanto Guilherme Cattani.</p>
-          <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#4A555E;max-width:56ch;text-wrap:pretty">Advogado especialista em Direito Médico Hospitalar e Direito Tributário, mestre em Gestão de Políticas Públicas, professor e empresário do setor da saúde e estética, Guilherme é fundador da Juk Cattani e da Academia da Independência.</p>
-          <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#4A555E;max-width:56ch;text-wrap:pretty">Reconhecido como o primeiro advogado focado em harmonização facial do Brasil, é autor do primeiro livro de Direito na harmonização do país, coautor de outras 7 obras de estética facial e corporal e uma das vozes mais atuantes na defesa, orientação e valorização dos profissionais da área.</p>
+          <h2 style="margin:0;font-size:clamp(26px,2.6vw,34px);line-height:1.1;font-weight:700;letter-spacing:-0.015em">Guilherme Juk Cattani</h2>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#4A555E;max-width:60ch;text-wrap:pretty">Poucos profissionais entendem tão profundamente os bastidores jurídicos, comerciais e regulatórios da harmonização quanto Guilherme Cattani.</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#4A555E;max-width:60ch;text-wrap:pretty">Advogado especialista em Direito Médico Hospitalar e Direito Tributário, mestre em Gestão de Políticas Públicas, professor e empresário do setor da saúde e estética, Guilherme é fundador da Juk Cattani e da Academia da Independência.</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#4A555E;max-width:60ch;text-wrap:pretty">Reconhecido como o primeiro advogado focado em harmonização facial do Brasil, é autor do primeiro livro de Direito na harmonização do país, coautor de outras 7 obras de estética facial e corporal e uma das vozes mais atuantes na defesa, orientação e valorização dos profissionais da área.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             <a href="https://www.instagram.com/guilhermecattaniadv/" aria-label="Instagram de Guilherme Cattani" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #DED7CC;border-radius:3px;color:#0E1720" class="h2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="5"></rect>
@@ -489,7 +560,7 @@
       </div>
     </section>
 
-    <section data-screen-label="FAQ" style="order:1;background:#F7F4EF;padding:clamp(40px,5vw,72px) 24px clamp(56px,7vw,104px)">
+    <section data-screen-label="FAQ" style="background:#F7F4EF;padding:clamp(40px,5vw,72px) 24px clamp(56px,7vw,104px)">
       <div style="max-width:1240px;margin:0 auto;padding-top:clamp(8px,1vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,56px);align-items:start">
         <div style="min-width:0;display:flex;flex-direction:column;gap:18px">
           <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A5228">Dúvidas frequentes</span>
@@ -530,7 +601,7 @@
           <h2 style="margin:0;font-size:clamp(30px,3.8vw,50px);line-height:1.08;font-weight:900;letter-spacing:-0.02em;max-width:24ch;text-wrap:pretty">Você cuida das pessoas. A Juk cuida de você.</h2>
           <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#C3CDD4;max-width:48ch;text-wrap:pretty">Proteção jurídica real, construída especificamente para a sua clínica, pelos advogados que mais entendem de estética no Brasil.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-            <a href="https://form.respondi.app/YL5ZdLuD" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero ter esses termos</a>
+            <a href="https://form.respondi.app/YL5ZdLuD" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
           </div>
           <span style="font-size:13px;color:#8896A2">Retorno em até 24 horas por um especialista Juk Cattani · Sem compromisso</span>
         </div>
