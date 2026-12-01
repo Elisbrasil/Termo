@@ -24,21 +24,24 @@
         carregado = true;
         gatilhos.forEach(function (ev) { window.removeEventListener(ev, carregar); });
 
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-P56DBJTP');
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+              new Date().getTime(), event: 'gtm.js'
+          }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+              'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-P56DBJTP');
       }
 
       gatilhos.forEach(function (ev) { window.addEventListener(ev, carregar, { passive: true }); });
       setTimeout(carregar, 3000);
 
       // Clarity carrega de imediato: sao 29 KB e e a ferramenta que mede a pagina.
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
       })(window, document, "clarity", "script", "wnwdybqj6p");
     })();
   </script>
@@ -214,13 +217,40 @@
     .h3:hover {
       color: #F7F4EF !important
     }
+
     @media (max-width: 600px) {
-      .inc-item { flex: 1 1 100% !important; flex-direction: row !important; align-items: center !important; text-align: left !important; gap: 20px !important }
-      .inc-item > div { flex: 0 0 auto }
-      .inc-item > div > div { width: 60px !important; height: 60px !important }
-      .inc-item svg { width: 28px; height: 28px }
-      .inc-item > div > span { min-width: 24px !important; height: 24px !important; font-size: 10px !important }
-      .inc-item h3 { max-width: none !important; font-size: 16px !important }
+      .inc-item {
+        flex: 1 1 100% !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        text-align: left !important;
+        gap: 20px !important
+      }
+
+      .inc-item>div {
+        flex: 0 0 auto
+      }
+
+      .inc-item>div>div {
+        width: 60px !important;
+        height: 60px !important
+      }
+
+      .inc-item svg {
+        width: 28px;
+        height: 28px
+      }
+
+      .inc-item>div>span {
+        min-width: 24px !important;
+        height: 24px !important;
+        font-size: 10px !important
+      }
+
+      .inc-item h3 {
+        max-width: none !important;
+        font-size: 16px !important
+      }
     }
   </style>
   <script src="js/main.js" defer></script>
@@ -236,7 +266,8 @@
         <img src="img/hero-guilherme-palco.webp" srcset="img/hero-guilherme-palco-800.webp 800w, img/hero-guilherme-palco-1280.webp 1280w, img/hero-guilherme-palco.webp 1600w" sizes="100vw" width="1600" height="900" alt="Guilherme Juk Cattani palestrando para uma plateia de profissionais da harmonização" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block">
         <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,23,32,0.72) 0%,rgba(14,23,32,0.86) 100%)"></div>
         <div style="position:relative;max-width:960px;padding:clamp(72px,10vw,120px) 24px clamp(48px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">
-          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EFD3B5">Termos sob medida para negócios valiosos e respeitados</span>
+          <img src="img/rodape-logo-branco.webp" srcset="img/rodape-logo-branco-340.webp 340w, img/rodape-logo-branco.webp 520w" sizes="(max-width: 882px) 150px, (max-width: 1176px) 17vw, 200px" alt="Juk Cattani Sociedade de Advogados" width="520" height="127" decoding="async" style="width:clamp(150px,17vw,200px);height:auto;display:block">
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#E8C0AB">O 1º escritório do Brasil dedicado ao Direito na harmonização</span>
           <h1 style="margin:0;font-size:clamp(34px,5.4vw,66px);line-height:1.04;font-weight:900;letter-spacing:-0.02em;text-wrap:pretty;max-width:24ch">Sua clínica de harmonização cresceu. Agora seus termos precisam proteger o que você construiu.</h1>
           <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#D7DEE3;max-width:52ch;text-wrap:pretty">Termos escritos sob medida a partir dos seus procedimentos, da sua equipe e dos seus cursos, por advogados que vivem a harmonização todos os dias.</p>
           <div style="width:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center">
@@ -356,7 +387,7 @@
 
         <p style="margin:0 auto;max-width:60ch;text-align:center;font-size:clamp(23px,2.8vw,34px);line-height:1.18;font-weight:700;letter-spacing:-0.02em;color:#F7F4EF;text-wrap:balance">Se um paciente te processasse hoje, você teria o que <span style="color:#DDA36F">assinado</span>?</p>
 
-        <p style="margin:0;font-size:clamp(19px,2.1vw,26px);line-height:1.35;font-weight:500;color:#F7F4EF;max-width:46ch;border-left:3px solid #A86232;padding-left:20px;text-wrap:pretty">As clínicas mais valiosas e respeitadas da harmonização se preocupam com os seus termos, assim como se preocupam com os seus procedimentos.</p>
+        <p style="margin:0;font-size:clamp(19px,2.1vw,26px);line-height:1.35;font-weight:500;color:#F7F4EF;max-width:46ch;border-left:3px solid #A86o232;padding-left:20px;text-wrap:pretty">As clínicas mais valiosas e respeitadas da harmonização se preocupam com os seus termos, assim como se preocupam com os seus procedimentos.</p>
 
         <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:flex-start;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
       </div>
