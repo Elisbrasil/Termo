@@ -766,9 +766,7 @@
         try { fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(d) }); } catch (x) {}
       }
 
-      var msg = 'Olá! Quero uma proposta de termos para a minha clínica.\n\n' +
-        'Nome: ' + d.nome + '\nE-mail: ' + d.email + '\n\n' +
-        'Momento: ' + d.momento + '\nFaturamento: ' + d.faturamento + '\nQuando: ' + d.prazo + '\nSolução: ' + d.solucao;
+      var msg = 'Olá! Quero uma proposta de termos para a minha clínica.';
       f.querySelector('.qf-submit').disabled = true;
       setTimeout(function () { location.href = 'https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(msg); }, 400);
     });
