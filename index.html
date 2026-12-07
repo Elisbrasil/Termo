@@ -50,15 +50,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Termos de Documentos para Harmonização · Juk Cattani">
   <meta property="og:description" content="Termos personalizados para a sua clínica, assinados pelo escritório que só trabalha com harmonização.">
-  <meta property="og:image" content="https://jukcattani.com.br/termos/img/og-image.webp">
+  <meta property="og:image" content="https://jukcattani.com.br/termosdedocumento/img/og-image.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://jukcattani.com.br/termos/">
+  <meta property="og:url" content="https://jukcattani.com.br/termosdedocumento/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Termos de Documentos para Harmonização · Juk Cattani">
   <meta name="twitter:description" content="Termos personalizados para a sua clínica, assinados pelo escritório que só trabalha com harmonização.">
-  <meta name="twitter:image" content="https://jukcattani.com.br/termos/img/og-image.webp">
-  <link rel="canonical" href="https://jukcattani.com.br/termos/">
+  <meta name="twitter:image" content="https://jukcattani.com.br/termosdedocumento/img/og-image.webp">
+  <link rel="canonical" href="https://jukcattani.com.br/termosdedocumento/">
   <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "FAQPage",
@@ -110,8 +110,8 @@
  "@type": "LegalService",
  "name": "Juk Cattani Sociedade de Advogados",
  "url": "https://jukcattani.com.br/",
- "logo": "https://jukcattani.com.br/termos/img/logo-juk-cattani.webp",
- "image": "https://jukcattani.com.br/termos/img/og-image.webp",
+ "logo": "https://jukcattani.com.br/termosdedocumento/img/logo-juk-cattani-440.webp",
+ "image": "https://jukcattani.com.br/termosdedocumento/img/og-image.webp",
  "telephone": "+55 47 99694-1734",
  "email": "contato@jukcattani.com.br",
  "address": {
@@ -141,7 +141,7 @@
   "itemOffered": {
    "@type": "Service",
    "name": "Termos de Documentos — termos personalizados para harmonização",
-   "url": "https://jukcattani.com.br/termos/"
+   "url": "https://jukcattani.com.br/termosdedocumento/"
   }
  }
 }</script>
@@ -252,6 +252,38 @@
         font-size: 16px !important
       }
     }
+    html { scroll-behavior: smooth }
+    .qf { background: #FFFFFF; color: #0E1720; text-align: left; border-radius: 6px; border-top: 4px solid #A86232; padding: clamp(24px,3vw,36px); box-shadow: 0 24px 60px rgba(0,0,0,0.45) }
+    .qf-bar { height: 4px; border-radius: 2px; background: #EFEAE2; margin-bottom: 24px }
+    .qf-bar i { display: block; height: 100%; width: 0; background: #A86232; transition: width .35s ease }
+    .qf-step { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; animation: qfIn .3s ease }
+    .qf-step[hidden], .qf-back[hidden] { display: none }
+    @keyframes qfIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .qf-q { padding: 0; margin: 0 0 10px; font-size: clamp(18px,1.7vw,21px); font-weight: 700; line-height: 1.35; color: #0E1720; text-wrap: pretty }
+    .qf-n { display: block; margin-bottom: 10px; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: #A86232 }
+    .qf-opts { display: flex; flex-direction: column; gap: 10px }
+    .qf-opt { display: block; cursor: pointer; position: relative }
+    .qf-opt input { position: absolute; opacity: 0; pointer-events: none }
+    .qf-opt span { display: block; padding: 14px 16px; border: 1px solid #DED7CC; border-radius: 4px; background: #FBF9F6; font-size: 15px; line-height: 1.4; color: #0E1720; transition: border-color .15s, background .15s }
+    .qf-opt:hover span { border-color: #A86232; background: #FFFFFF }
+    .qf-opt input:checked + span { border-color: #A86232; background: #F6EADF; color: #0E1720; font-weight: 500 }
+    .qf-opt input:focus-visible + span { outline: 2px solid #A86232; outline-offset: 2px }
+    .qf-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4A555E }
+    .qf-field input { font: inherit; font-size: 16px; font-weight: 400; color: #0E1720; background: #FBF9F6; border: 1px solid #DED7CC; border-radius: 4px; padding: 13px 14px; min-height: 48px }
+    .qf-field input:focus { outline: none; border-color: #A86232 }
+    .qf-submit { margin-top: 8px; font: inherit; font-size: 16px; font-weight: 500; color: #FFFFFF; background: #A86232; border: 0; border-radius: 3px; padding: 17px 24px; min-height: 54px; cursor: pointer }
+    .qf-submit[disabled] { opacity: .6; cursor: wait }
+    .qf-nav { display: flex; align-items: center; gap: 16px; margin-top: 18px; min-height: 20px }
+    .qf-back { font: inherit; font-size: 14px; color: #5B6670; background: none; border: 0; padding: 0; cursor: pointer }
+    .qf-back:hover { color: #0E1720 }
+    .qf-err { font-size: 13px; color: #B3261E }
+    .qf-head { margin: 0 0 18px; display: flex; flex-direction: column; gap: 6px }
+    .qf-head strong { font-size: clamp(22px,2.2vw,28px); line-height: 1.15; font-weight: 900; letter-spacing: -0.015em; color: #0E1720 }
+    .qf-head span { font-size: 14px; line-height: 1.5; color: #5B6670 }
+    .hero-cols { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,5vw,64px) }
+    .hero-txt { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; text-align: left }
+    .hero-form { flex: 1 1 360px; max-width: 470px; min-width: 0; scroll-margin-top: 24px }
+    @media (max-width: 860px) { .hero-form { max-width: none } }
   </style>
   <script src="js/main.js" defer></script>
 </head>
@@ -265,15 +297,44 @@
       <div style="position:relative;min-height:clamp(520px,76vh,720px);display:flex;align-items:center;justify-content:center;background:#0E1720;overflow:hidden">
         <img src="img/hero-guilherme-palco.webp" srcset="img/hero-guilherme-palco-800.webp 800w, img/hero-guilherme-palco-1280.webp 1280w, img/hero-guilherme-palco.webp 1600w" sizes="100vw" width="1600" height="900" alt="Guilherme Juk Cattani palestrando para uma plateia de profissionais da harmonização" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block">
         <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,23,32,0.72) 0%,rgba(14,23,32,0.86) 100%)"></div>
-        <div style="position:relative;max-width:960px;padding:clamp(72px,10vw,120px) 24px clamp(48px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">
+        <div class="hero-cols" style="position:relative;width:100%;max-width:1240px;padding:clamp(56px,8vw,104px) 24px clamp(48px,6vw,80px)">
+        <div class="hero-txt">
           <img src="img/rodape-logo-branco.webp" srcset="img/rodape-logo-branco-340.webp 340w, img/rodape-logo-branco.webp 520w" sizes="(max-width: 882px) 150px, (max-width: 1176px) 17vw, 200px" alt="Juk Cattani Sociedade de Advogados" width="520" height="127" decoding="async" style="width:clamp(150px,17vw,200px);height:auto;display:block">
           <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#E8C0AB">O 1º escritório do Brasil dedicado ao Direito na harmonização</span>
-          <h1 style="margin:0;font-size:clamp(34px,5.4vw,66px);line-height:1.04;font-weight:900;letter-spacing:-0.02em;text-wrap:pretty;max-width:24ch">Sua clínica de harmonização cresceu. Agora seus termos precisam proteger o que você construiu.</h1>
+          <h1 style="margin:0;font-size:clamp(32px,4.2vw,56px);line-height:1.05;font-weight:900;letter-spacing:-0.02em;text-wrap:pretty;max-width:20ch">Sua clínica de harmonização cresceu. Agora seus termos precisam proteger o que você construiu.</h1>
           <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#D7DEE3;max-width:52ch;text-wrap:pretty">Termos escritos sob medida a partir dos seus procedimentos, da sua equipe e dos seus cursos, por advogados que vivem a harmonização todos os dias.</p>
-          <div style="width:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center">
-            <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
-          </div>
         </div>
+        <div id="proposta" class="hero-form">
+          <form id="qf" class="qf" novalidate aria-label="Pedido de proposta">
+          <div class="qf-head"><strong>Solicite uma proposta para a sua clínica</strong><span>São 4 perguntas rápidas. Em seguida, você fala com o nosso time pelo WhatsApp.</span></div>
+          <div class="qf-bar" aria-hidden="true"><i></i></div>
+          <fieldset class="qf-step" data-step="0">
+            <legend class="qf-q"><span class="qf-n">Pergunta 1 de 4</span>Qual destas opções descreve seu momento hoje?</legend>
+            <div class="qf-opts"><label class="qf-opt"><input type="radio" name="momento" value="Estou em formação ou fazendo os primeiros atendimentos" required><span>Estou em formação ou fazendo os primeiros atendimentos</span></label><label class="qf-opt"><input type="radio" name="momento" value="Atendo em clínica de outra pessoa" required><span>Atendo em clínica de outra pessoa</span></label><label class="qf-opt"><input type="radio" name="momento" value="Tenho clínica própria" required><span>Tenho clínica própria</span></label><label class="qf-opt"><input type="radio" name="momento" value="Tenho mais de uma unidade" required><span>Tenho mais de uma unidade</span></label></div>
+          </fieldset>
+          <fieldset class="qf-step" data-step="1" hidden>
+            <legend class="qf-q"><span class="qf-n">Pergunta 2 de 4</span>Qual o faturamento mensal da sua clínica hoje?</legend>
+            <div class="qf-opts"><label class="qf-opt"><input type="radio" name="faturamento" value="Até R$ 10 mil" required><span>Até R$ 10 mil</span></label><label class="qf-opt"><input type="radio" name="faturamento" value="De R$ 10 mil a R$ 30 mil" required><span>De R$ 10 mil a R$ 30 mil</span></label><label class="qf-opt"><input type="radio" name="faturamento" value="De R$ 30 mil a R$ 60 mil" required><span>De R$ 30 mil a R$ 60 mil</span></label><label class="qf-opt"><input type="radio" name="faturamento" value="De R$ 60 mil a R$ 100 mil" required><span>De R$ 60 mil a R$ 100 mil</span></label><label class="qf-opt"><input type="radio" name="faturamento" value="Acima de R$ 100 mil" required><span>Acima de R$ 100 mil</span></label></div>
+          </fieldset>
+          <fieldset class="qf-step" data-step="2" hidden>
+            <legend class="qf-q"><span class="qf-n">Pergunta 3 de 4</span>Quando você quer resolver os termos da sua clínica?</legend>
+            <div class="qf-opts"><label class="qf-opt"><input type="radio" name="prazo" value="Esta semana" required><span>Esta semana</span></label><label class="qf-opt"><input type="radio" name="prazo" value="Ainda este mês" required><span>Ainda este mês</span></label><label class="qf-opt"><input type="radio" name="prazo" value="Nos próximos 3 meses" required><span>Nos próximos 3 meses</span></label><label class="qf-opt"><input type="radio" name="prazo" value="Só estou pesquisando por enquanto" required><span>Só estou pesquisando por enquanto</span></label></div>
+          </fieldset>
+          <fieldset class="qf-step" data-step="3" hidden>
+            <legend class="qf-q"><span class="qf-n">Pergunta 4 de 4</span>Os Termos Personalizados são um serviço jurídico sob medida, feito por advogado especialista, com investimento compatível com esse nível de atendimento. Qual solução faz sentido para a sua clínica hoje?</legend>
+            <div class="qf-opts"><label class="qf-opt"><input type="radio" name="solucao" value="Uma solução inicial, com os termos essenciais para os meus procedimentos" required><span>Uma solução inicial, com os termos essenciais para os meus procedimentos</span></label><label class="qf-opt"><input type="radio" name="solucao" value="Uma solução completa visando proteger minha reputação, com termos para clínica, equipe e cursos" required><span>Uma solução completa visando proteger minha reputação, com termos para clínica, equipe e cursos</span></label><label class="qf-opt"><input type="radio" name="solucao" value="Estou só comparando valores do mercado" required><span>Estou só comparando valores do mercado</span></label></div>
+          </fieldset>
+          <fieldset class="qf-step" data-step="4" hidden>
+            <legend class="qf-q"><span class="qf-n">Última etapa</span>Para onde enviamos a sua proposta?</legend>
+            <label class="qf-field"><span>Nome</span><input type="text" name="nome" autocomplete="name" required></label>
+            <label class="qf-field"><span>WhatsApp</span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required pattern="[0-9 ()+\-]{10,}"></label>
+            <label class="qf-field"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+            <button type="submit" class="qf-submit h1">Quero uma proposta para a minha clínica</button>
+          </fieldset>
+          <div class="qf-nav"><button type="button" class="qf-back" hidden>← Voltar</button><span class="qf-err" role="alert"></span></div>
+        </form>
+        </div>
+      </div>
       </div>
 
       <div style="border-top:1px solid rgba(247,244,239,0.1)">
@@ -389,7 +450,7 @@
 
         <p style="margin:0;font-size:clamp(19px,2.1vw,26px);line-height:1.35;font-weight:500;color:#F7F4EF;max-width:46ch;border-left:3px solid #A86o232;padding-left:20px;text-wrap:pretty">As clínicas mais valiosas e respeitadas da harmonização se preocupam com os seus termos, assim como se preocupam com os seus procedimentos.</p>
 
-        <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:flex-start;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
+        <a href="#proposta" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:flex-start;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
       </div>
     </section>
 
@@ -482,7 +543,7 @@
 
         <p style="margin:0 auto;max-width:60ch;text-align:center;font-size:clamp(23px,2.8vw,34px);line-height:1.18;font-weight:700;letter-spacing:-0.02em;color:#0E1720;text-wrap:balance">Processo por brecha de contrato está cada vez mais comum na estética. A pergunta é se os seus documentos te protegem.</p>
 
-        <a href="https://form.respondi.app/YL5ZdLuD" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
+        <a href="#proposta" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;align-self:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
       </div>
     </section>
 
@@ -624,7 +685,7 @@
           <h2 style="margin:0;font-size:clamp(30px,3.8vw,50px);line-height:1.08;font-weight:900;letter-spacing:-0.02em;max-width:24ch;text-wrap:pretty">Você cuida das pessoas. A Juk cuida de você.</h2>
           <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#C3CDD4;max-width:48ch;text-wrap:pretty">Proteção jurídica real, construída especificamente para a sua clínica, pelos advogados que mais entendem de estética no Brasil.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-            <a href="https://form.respondi.app/YL5ZdLuD" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
+            <a href="#proposta" style="display:inline-flex;align-items:center;justify-content:center;background:#A86232;color:#FFFFFF;font-size:16px;font-weight:500;padding:17px 30px;border-radius:3px;min-height:54px" class="h1">Quero uma proposta para a minha clínica</a>
           </div>
           <span style="font-size:13px;color:#8896A2">Retorno em até 24 horas por um especialista Juk Cattani · Sem compromisso</span>
         </div>
@@ -662,6 +723,57 @@
       </div>
     </footer>
   </main>
+<script>
+  (function () {
+    // Make: cenário "FORMULARIO TERMOS PERSONALIZADOS | Página Formulário → Pipedrive (COMERCIAL)". Dispara só no envio do formulário.
+    var WEBHOOK_URL = 'https://hook.eu2.make.com/qsoiarea2pbvc59qxaxvufqbnh21xyra';
+    var WHATSAPP = '5547996941734';
+
+    var f = document.getElementById('qf');
+    if (!f) return;
+    var steps = [].slice.call(f.querySelectorAll('.qf-step'));
+    var bar = f.querySelector('.qf-bar i'), back = f.querySelector('.qf-back'), err = f.querySelector('.qf-err');
+    var cur = 0;
+
+    function show(i) {
+      steps[cur].hidden = true; cur = i; steps[cur].hidden = false;
+      bar.style.width = (cur / (steps.length - 1) * 100) + '%';
+      back.hidden = cur === 0; err.textContent = '';
+    }
+
+    f.addEventListener('click', function (e) {
+      if (e.target.type === 'radio' && cur < steps.length - 1) setTimeout(function () { show(cur + 1); }, 220);
+    });
+    back.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
+    [].forEach.call(document.querySelectorAll('a[href="#proposta"]'), function (a) {
+      a.addEventListener('click', function () { setTimeout(function () { var i = steps[cur].querySelector('input'); if (i) i.focus({ preventScroll: true }); }, 450); });
+    });
+
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = [].slice.call(steps[cur].querySelectorAll('input')).filter(function (x) { return !x.checkValidity(); })[0];
+      if (bad) { err.textContent = 'Confira o campo ' + bad.parentNode.querySelector('span').textContent + '.'; bad.focus(); return; }
+
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
+      d.origem = location.href;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'lead_termos', momento: d.momento, faturamento: d.faturamento, prazo: d.prazo, solucao: d.solucao });
+
+      if (WEBHOOK_URL) {
+        try { fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(d) }); } catch (x) {}
+      }
+
+      var msg = 'Olá! Quero uma proposta de termos para a minha clínica.\n\n' +
+        'Nome: ' + d.nome + '\nE-mail: ' + d.email + '\n\n' +
+        'Momento: ' + d.momento + '\nFaturamento: ' + d.faturamento + '\nQuando: ' + d.prazo + '\nSolução: ' + d.solucao;
+      f.querySelector('.qf-submit').disabled = true;
+      setTimeout(function () { location.href = 'https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(msg); }, 400);
+    });
+  })();
+  </script>
 </body>
 
 </html>
